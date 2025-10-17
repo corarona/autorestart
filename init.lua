@@ -20,9 +20,12 @@ local function pollplayers()
 	end
 end
 
-function trigger_restart()
+function trigger_restart(_, message)
 	if #core.get_connected_players() > 0 and restartdelay ~= 0 then
 		core.chat_send_all(red("Server is restarting soon!"))
+		if message and message ~= "" then
+			core.chat_send_all(message)
+		end
 		core.chat_send_all(yellow("The server will automatically restart in "..(restartdelay/60).." minutes, or right away if no players are online."))
 
 		core.after(polldelay, pollplayers)
