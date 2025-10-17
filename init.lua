@@ -1,4 +1,3 @@
-
 local interval = core.settings:get("autorestart_interval") or 24*60*60
 local restartdelay = core.settings:get("autorestart_delay") or 10*60
 
