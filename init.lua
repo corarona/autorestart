@@ -24,9 +24,18 @@ local function trigger_restart(_, message)
 	if #core.get_connected_players() > 0 and restartdelay ~= 0 then
 		core.chat_send_all(red("Server is restarting soon!"))
 		if message and message ~= "" then
+			local sp = message:split(" ")
+			if tonumber(sp[1]) then
+				restartdelay = tonumber(table.remove(sp, 1))
+				message = table.concat(sp, " ")
+			end
 			core.chat_send_all(message)
 		end
-		core.chat_send_all(yellow("The server will automatically restart in "..(restartdelay/60).." minutes, or right away if no players are online."))
+		local tm = math.floor(restartdelay/60) .. "minutes"
+		if (restartdelay%60) > 0 then
+			tm = tm.." and "..(restartdelay%60) .. "seconds"
+		end
+		core.chat_send_all(yellow("The server will automatically restart in "..tm ..", or right away if no players are online."))
 
 		core.after(polldelay, pollplayers)
 	else
