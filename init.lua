@@ -20,7 +20,7 @@ local function pollplayers()
 	end
 end
 
-function trigger_restart(_, message)
+local function trigger_restart(_, message)
 	if #core.get_connected_players() > 0 and restartdelay ~= 0 then
 		core.chat_send_all(red("Server is restarting soon!"))
 		if message and message ~= "" then
