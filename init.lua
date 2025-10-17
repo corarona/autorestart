@@ -38,5 +38,7 @@ core.after(interval,trigger_restart)
 
 core.register_chatcommand("trigger_restart", {
 	privs = { server = true },
+	params = "[<wait time>] [<message>]",
+	description = "Trigger a timed restart. If the first argument is a number it will be interpreted as seconds to wait before restart. The rest of the arguments will optionally be shown as a message to all players when the restart is announced.",
 	func = trigger_restart,
 })
