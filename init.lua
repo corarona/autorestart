@@ -3,6 +3,7 @@ local restartdelay = core.settings:get("autorestart_delay") or 10*60
 
 local polldelay = 5
 local waittime = 0
+local polljob
 
 local function red(s) return core.colorize("#FF0000", s) end
 local function yellow(s) return core.colorize("#FFFF00", s) end
@@ -14,13 +15,17 @@ end
 local function pollplayers()
 	waittime = waittime + polldelay
 	if #core.get_connected_players() > 0 and waittime < restartdelay then
-		core.after(polldelay, pollplayers)
+		polljob = core.after(polldelay, pollplayers)
 	else
 		dotherestart()
 	end
 end
 
-local function trigger_restart(_, message)
+local function trigger_restart(pn, message)
+	if polljob then
+		polljob:cancel()
+		core.log("action", "[autorestart] Current restart job canaclled because a new one was started.")
+	end
 	if #core.get_connected_players() > 0 and restartdelay ~= 0 then
 		core.chat_send_all(red("Server is restarting soon!"))
 		if message and message ~= "" then
@@ -37,7 +42,7 @@ local function trigger_restart(_, message)
 		end
 		core.chat_send_all(yellow("The server will automatically restart in "..tm ..", or right away if no players are online."))
 
-		core.after(polldelay, pollplayers)
+		polljob = core.after(polldelay, pollplayers)
 	else
 		dotherestart()
 	end
